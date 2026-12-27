@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="500.0" y="34" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="700">Measured GEMM Latency</text>
+<text x="18" y="244.0" text-anchor="middle" transform="rotate(-90 18 244.0)" font-family="sans-serif" font-size="13">Median kernel latency (microseconds)</text>
+<line x1="84" y1="78.0" x2="972" y2="78.0" stroke="#e2e8f0"/>
+<text x="74" y="82.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">4.97e+03</text>
+<line x1="84" y1="144.4" x2="972" y2="144.4" stroke="#e2e8f0"/>
+<text x="74" y="148.4" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">3.98e+03</text>
+<line x1="84" y1="210.8" x2="972" y2="210.8" stroke="#e2e8f0"/>
+<text x="74" y="214.8" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">2.98e+03</text>
+<line x1="84" y1="277.2" x2="972" y2="277.2" stroke="#e2e8f0"/>
+<text x="74" y="281.2" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">1.99e+03</text>
+<line x1="84" y1="343.6" x2="972" y2="343.6" stroke="#e2e8f0"/>
+<text x="74" y="347.6" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">994</text>
+<line x1="84" y1="410.0" x2="972" y2="410.0" stroke="#e2e8f0"/>
+<text x="74" y="414.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">0</text>
+<text x="306.0" y="432" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">512x512x512</text>
+<rect x="208.0" y="370.2" width="26.0" height="39.8" fill="#64748b"><title>512x512x512 naive: 595.97</title></rect>
+<rect x="236.0" y="400.1" width="26.0" height="9.9" fill="#ea580c"><title>512x512x512 register: 148.48</title></rect>
+<rect x="264.0" y="398.7" width="26.0" height="11.3" fill="#334155"><title>512x512x512 register_32x64x16_t2x4: 168.96</title></rect>
+<rect x="292.0" y="399.7" width="26.0" height="10.3" fill="#334155"><title>512x512x512 register_64x32x16_t4x2: 154.62</title></rect>
+<rect x="320.0" y="400.5" width="26.0" height="9.5" fill="#334155"><title>512x512x512 register_64x64x32_t4x4: 142.3</title></rect>
+<rect x="348.0" y="396.6" width="26.0" height="13.4" fill="#334155"><title>512x512x512 register_128x64x16_t4x4: 200.7</title></rect>
+<rect x="376.0" y="394.1" width="26.0" height="15.9" fill="#334155"><title>512x512x512 register_32x32x8_t2x2: 238.59</title></rect>
+<text x="750.0" y="432" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">1024x1024x1024</text>
+<rect x="652.0" y="102.6" width="26.0" height="307.4" fill="#64748b"><title>1024x1024x1024 naive: 4602.9</title></rect>
+<rect x="680.0" y="353.8" width="26.0" height="56.2" fill="#ea580c"><title>1024x1024x1024 register: 841.66</title></rect>
+<rect x="708.0" y="334.2" width="26.0" height="75.8" fill="#334155"><title>1024x1024x1024 register_32x64x16_t2x4: 1134.6</title></rect>
+<rect x="736.0" y="341.4" width="26.0" height="68.6" fill="#334155"><title>1024x1024x1024 register_64x32x16_t4x2: 1027.6</title></rect>
+<rect x="764.0" y="356.2" width="26.0" height="53.8" fill="#334155"><title>1024x1024x1024 register_64x64x32_t4x4: 805.89</title></rect>
+<rect x="792.0" y="317.7" width="26.0" height="92.3" fill="#334155"><title>1024x1024x1024 register_128x64x16_t4x4: 1381.4</title></rect>
+<rect x="820.0" y="290.6" width="26.0" height="119.4" fill="#334155"><title>1024x1024x1024 register_32x32x8_t2x2: 1787.9</title></rect>
+<rect x="84" y="487" width="13" height="13" fill="#64748b"/>
+<text x="103" y="498" font-family="sans-serif" font-size="12" fill="#334155">naive</text>
+<rect x="204" y="487" width="13" height="13" fill="#ea580c"/>
+<text x="223" y="498" font-family="sans-serif" font-size="12" fill="#334155">register</text>
+<rect x="324" y="487" width="13" height="13" fill="#334155"/>
+<text x="343" y="498" font-family="sans-serif" font-size="12" fill="#334155">register_32x64x16_t2x4</text>
+<rect x="444" y="487" width="13" height="13" fill="#334155"/>
+<text x="463" y="498" font-family="sans-serif" font-size="12" fill="#334155">register_64x32x16_t4x2</text>
+<rect x="564" y="487" width="13" height="13" fill="#334155"/>
+<text x="583" y="498" font-family="sans-serif" font-size="12" fill="#334155">register_64x64x32_t4x4</text>
+<rect x="684" y="487" width="13" height="13" fill="#334155"/>
+<text x="703" y="498" font-family="sans-serif" font-size="12" fill="#334155">register_128x64x16_t4x4</text>
+<rect x="804" y="487" width="13" height="13" fill="#334155"/>
+<text x="823" y="498" font-family="sans-serif" font-size="12" fill="#334155">register_32x32x8_t2x2</text>
+<text x="500" y="499" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#64748b">Source: measured rows in the accompanying CSV; no estimates or interpolated values.</text>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="500.0" y="34" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="700">Measured Speedup vs Naive</text>
+<text x="18" y="244.0" text-anchor="middle" transform="rotate(-90 18 244.0)" font-family="sans-serif" font-size="13">Speedup (x)</text>
+<line x1="84" y1="78.0" x2="972" y2="78.0" stroke="#e2e8f0"/>
+<text x="74" y="82.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">8.44</text>
+<line x1="84" y1="144.4" x2="972" y2="144.4" stroke="#e2e8f0"/>
+<text x="74" y="148.4" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">6.75</text>
+<line x1="84" y1="210.8" x2="972" y2="210.8" stroke="#e2e8f0"/>
+<text x="74" y="214.8" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">5.06</text>
+<line x1="84" y1="277.2" x2="972" y2="277.2" stroke="#e2e8f0"/>
+<text x="74" y="281.2" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">3.38</text>
+<line x1="84" y1="343.6" x2="972" y2="343.6" stroke="#e2e8f0"/>
+<text x="74" y="347.6" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">1.69</text>
+<line x1="84" y1="410.0" x2="972" y2="410.0" stroke="#e2e8f0"/>
+<text x="74" y="414.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">0</text>
+<text x="133.3" y="432" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">128x128x128</text>
+<rect x="97.8" y="370.7" width="12.2" height="39.3" fill="#64748b"><title>128x128x128 naive: 1</title></rect>
+<rect x="112.0" y="373.0" width="12.2" height="37.0" fill="#2563eb"><title>128x128x128 coalesced: 0.93964</title></rect>
+<rect x="126.2" y="373.7" width="12.2" height="36.3" fill="#16a34a"><title>128x128x128 shared: 0.92308</title></rect>
+<rect x="140.4" y="342.6" width="12.2" height="67.4" fill="#ea580c"><title>128x128x128 register: 1.7143</title></rect>
+<rect x="154.6" y="345.6" width="12.2" height="64.4" fill="#9333ea"><title>128x128x128 vectorized: 1.6364</title></rect>
+<text x="232.0" y="432" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">256x256x256</text>
+<rect x="196.5" y="370.7" width="12.2" height="39.3" fill="#64748b"><title>256x256x256 naive: 1</title></rect>
+<rect x="210.7" y="373.4" width="12.2" height="36.6" fill="#2563eb"><title>256x256x256 coalesced: 0.93103</title></rect>
+<rect x="224.9" y="361.7" width="12.2" height="48.3" fill="#16a34a"><title>256x256x256 shared: 1.2273</title></rect>
+<rect x="239.1" y="315.9" width="12.2" height="94.1" fill="#ea580c"><title>256x256x256 register: 2.3911</title></rect>
+<rect x="253.3" y="348.7" width="12.2" height="61.3" fill="#9333ea"><title>256x256x256 vectorized: 1.5577</title></rect>
+<text x="330.7" y="432" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">512x512x512</text>
+<rect x="295.1" y="370.7" width="12.2" height="39.3" fill="#64748b"><title>512x512x512 naive: 1</title></rect>
+<rect x="309.4" y="380.9" width="12.2" height="29.1" fill="#2563eb"><title>512x512x512 coalesced: 0.73891</title></rect>
+<rect x="323.6" y="358.3" width="12.2" height="51.7" fill="#16a34a"><title>512x512x512 shared: 1.3131</title></rect>
+<rect x="337.8" y="257.1" width="12.2" height="152.9" fill="#ea580c"><title>512x512x512 register: 3.8867</title></rect>
+<rect x="352.0" y="318.2" width="12.2" height="91.8" fill="#9333ea"><title>512x512x512 vectorized: 2.3329</title></rect>
+<text x="429.3" y="432" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">513x257x385</text>
+<rect x="393.8" y="370.7" width="12.2" height="39.3" fill="#64748b"><title>513x257x385 naive: 1</title></rect>
+<rect x="408.0" y="378.1" width="12.2" height="31.9" fill="#2563eb"><title>513x257x385 coalesced: 0.81078</title></rect>
+<rect x="422.2" y="362.6" width="12.2" height="47.4" fill="#16a34a"><title>513x257x385 shared: 1.2038</title></rect>
+<rect x="436.4" y="296.8" width="12.2" height="113.2" fill="#ea580c"><title>513x257x385 register: 2.8773</title></rect>
+<rect x="450.6" y="373.9" width="12.2" height="36.1" fill="#9333ea"><title>513x257x385 vectorized: 0.91804</title></rect>
+<text x="528.0" y="432" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">1000x777x513</text>
+<rect x="492.5" y="370.7" width="12.2" height="39.3" fill="#64748b"><title>1000x777x513 naive: 1</title></rect>
+<rect x="506.7" y="387.0" width="12.2" height="23.0" fill="#2563eb"><title>1000x777x513 coalesced: 0.58571</title></rect>
+<rect x="520.9" y="360.5" width="12.2" height="49.5" fill="#16a34a"><title>1000x777x513 shared: 1.2587</title></rect>
+<rect x="535.1" y="234.0" width="12.2" height="176.0" fill="#ea580c"><title>1000x777x513 register: 4.4731</title></rect>
+<rect x="549.3" y="385.9" width="12.2" height="24.1" fill="#9333ea"><title>1000x777x513 vectorized: 0.61312</title></rect>
+<text x="626.7" y="432" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">1024x1024x1024</text>
+<rect x="591.1" y="370.7" width="12.2" height="39.3" fill="#64748b"><title>1024x1024x1024 naive: 1</title></rect>
+<rect x="605.4" y="393.2" width="12.2" height="16.8" fill="#2563eb"><title>1024x1024x1024 coalesced: 0.42638</title></rect>
+<rect x="619.6" y="358.4" width="12.2" height="51.6" fill="#16a34a"><title>1024x1024x1024 shared: 1.3123</title></rect>
+<rect x="633.8" y="201.6" width="12.2" height="208.4" fill="#ea580c"><title>1024x1024x1024 register: 5.2968</title></rect>
+<rect x="648.0" y="326.7" width="12.2" height="83.3" fill="#9333ea"><title>1024x1024x1024 vectorized: 2.1162</title></rect>
+<text x="725.3" y="432" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">2048x2048x2048</text>
+<rect x="689.8" y="370.7" width="12.2" height="39.3" fill="#64748b"><title>2048x2048x2048 naive: 1</title></rect>
+<rect x="704.0" y="402.2" width="12.2" height="7.8" fill="#2563eb"><title>2048x2048x2048 coalesced: 0.19924</title></rect>
+<rect x="718.2" y="357.6" width="12.2" height="52.4" fill="#16a34a"><title>2048x2048x2048 shared: 1.3316</title></rect>
+<rect x="732.4" y="184.1" width="12.2" height="225.9" fill="#ea580c"><title>2048x2048x2048 register: 5.7417</title></rect>
+<rect x="746.6" y="397.6" width="12.2" height="12.4" fill="#9333ea"><title>2048x2048x2048 vectorized: 0.31611</title></rect>
+<text x="824.0" y="432" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">4096x4096x4096</text>
+<rect x="788.5" y="370.7" width="12.2" height="39.3" fill="#64748b"><title>4096x4096x4096 naive: 1</title></rect>
+<rect x="802.7" y="404.2" width="12.2" height="5.8" fill="#2563eb"><title>4096x4096x4096 coalesced: 0.14812</title></rect>
+<rect x="816.9" y="357.3" width="12.2" height="52.7" fill="#16a34a"><title>4096x4096x4096 shared: 1.3391</title></rect>
+<rect x="831.1" y="194.7" width="12.2" height="215.3" fill="#ea580c"><title>4096x4096x4096 register: 5.4735</title></rect>
+<rect x="845.3" y="404.0" width="12.2" height="6.0" fill="#9333ea"><title>4096x4096x4096 vectorized: 0.15179</title></rect>
+<text x="922.7" y="432" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">8192x8192x8192</text>
+<rect x="887.1" y="370.7" width="12.2" height="39.3" fill="#64748b"><title>8192x8192x8192 naive: 1</title></rect>
+<rect x="901.4" y="401.0" width="12.2" height="9.0" fill="#2563eb"><title>8192x8192x8192 coalesced: 0.22946</title></rect>
+<rect x="915.6" y="349.6" width="12.2" height="60.4" fill="#16a34a"><title>8192x8192x8192 shared: 1.5349</title></rect>
+<rect x="929.8" y="102.6" width="12.2" height="307.4" fill="#ea580c"><title>8192x8192x8192 register: 7.8138</title></rect>
+<rect x="944.0" y="400.6" width="12.2" height="9.4" fill="#9333ea"><title>8192x8192x8192 vectorized: 0.23784</title></rect>
+<rect x="84" y="487" width="13" height="13" fill="#64748b"/>
+<text x="103" y="498" font-family="sans-serif" font-size="12" fill="#334155">naive</text>
+<rect x="204" y="487" width="13" height="13" fill="#2563eb"/>
+<text x="223" y="498" font-family="sans-serif" font-size="12" fill="#334155">coalesced</text>
+<rect x="324" y="487" width="13" height="13" fill="#16a34a"/>
+<text x="343" y="498" font-family="sans-serif" font-size="12" fill="#334155">shared</text>
+<rect x="444" y="487" width="13" height="13" fill="#ea580c"/>
+<text x="463" y="498" font-family="sans-serif" font-size="12" fill="#334155">register</text>
+<rect x="564" y="487" width="13" height="13" fill="#9333ea"/>
+<text x="583" y="498" font-family="sans-serif" font-size="12" fill="#334155">vectorized</text>
+<text x="500" y="499" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#64748b">Source: measured rows in the accompanying CSV; no estimates or interpolated values.</text>
+</svg>

@@ -1,0 +1,11 @@
+/README.md text eol=lf
+/benchmarks/*.sh text eol=lf
+/benchmarks/*.py text eol=lf
+/benchmarks/*.cu text eol=lf
+/docs/*.md text eol=lf
+/docs/results/*.md text eol=lf
+/docs/results/*.csv text eol=lf
+/docs/results/*.svg text eol=lf
+/docs/results/tuning/*.md text eol=lf
+/docs/results/tuning/*.csv text eol=lf
+/docs/results/tuning/*.svg text eol=lf
