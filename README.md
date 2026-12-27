@@ -162,8 +162,55 @@ source has syntax errors and invalid indexing.
 
 ## How to run it
 
-Run these commands from the repository root inside WSL2 Ubuntu, with the CUDA
-toolkit, cuBLAS, and an NVIDIA GPU available:
+### One-click setup and run
+
+On Ubuntu or Debian with an NVIDIA GPU, open a terminal in this folder and run:
+
+```bash
+./run-gpu-benchmark.sh
+```
+
+On Windows, double-click [`run-gpu-benchmark.bat`](run-gpu-benchmark.bat). It
+starts the script in your default WSL distribution. WSL and an Ubuntu
+distribution must already be installed, and the Windows NVIDIA driver must
+support WSL GPU access.
+
+The helper checks for an NVIDIA GPU, CUDA compiler, cuBLAS, C++ build tools, and
+Python. If a supported Ubuntu apt source already provides missing packages, it
+asks before installing them. It never installs or replaces GPU drivers. For
+CUDA Toolkit installation instructions, see
+[NVIDIA's official download page](https://developer.nvidia.com/cuda-downloads).
+This benchmark needs a CUDA-capable NVIDIA GPU; AMD and Intel GPUs are not
+supported by CUDA.
+
+After a successful run it opens an offline dashboard with animated scores,
+kernel comparisons, timings, and correctness results. Each run is saved in a
+new GPU-and-time-named folder under [`docs/results/runs/`](docs/results/runs/);
+it does not overwrite the checked-in RTX 3050 results.
+
+The full suite can take a while, especially on slower GPUs. Try a small run
+first:
+
+```bash
+./run-gpu-benchmark.sh --sizes 128x128x128,512x512x512 --samples 3 --no-open
+```
+
+To check or prepare dependencies without running a benchmark:
+
+```bash
+./run-gpu-benchmark.sh --setup-only
+```
+
+The benchmark kernels run on the detected NVIDIA GPU; if CUDA cannot use it,
+the run stops instead of switching to CPU math. Very large shapes may be
+skipped when the GPU does not have enough free memory.
+On a multi-GPU computer, select one card with `CUDA_VISIBLE_DEVICES=1
+./run-gpu-benchmark.sh` (or use its GPU UUID). Each run measures one GPU.
+
+### Run the lower-level benchmark directly
+
+Run these commands from the repository root inside Linux or WSL2 Ubuntu with a
+working CUDA Toolkit, cuBLAS, and NVIDIA GPU:
 
 ```bash
 ./benchmarks/run_benchmarks.sh

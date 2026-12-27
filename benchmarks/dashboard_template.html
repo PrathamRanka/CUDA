@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>GPU GEMM scorecard</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142b2b;
+      --muted: #58706d;
+      --paper: #edf3ef;
+      --panel: #fbfdf9;
+      --line: #c7d5cd;
+      --teal: #007a68;
+      --mint: #bce8d4;
+      --orange: #e66a45;
+      --blue: #426f9b;
+      --purple: #8262a2;
+      --gray: #75827e;
+      --mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+      --sans: "Aptos", "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(20,43,43,.025) 1px, transparent 1px),
+        linear-gradient(rgba(20,43,43,.025) 1px, transparent 1px),
+        var(--paper);
+      background-size: 28px 28px;
+      font-family: var(--sans);
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topline {
+      display: flex; justify-content: space-between; align-items: center;
+      min-height: 68px; border-bottom: 1px solid var(--line);
+      color: var(--muted); font: 600 11px var(--mono); letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--ink); }
+    .brand-mark {
+      width: 22px; height: 22px; display: grid; place-items: center;
+      color: var(--panel); background: var(--teal); font: 700 12px var(--mono);
+    }
+    .live { display: inline-flex; align-items: center; gap: 8px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+    main { padding: 34px 0 50px; }
+    .hero {
+      position: relative; overflow: hidden; display: grid;
+      grid-template-columns: 1.2fr .8fr; gap: 32px; align-items: center;
+      min-height: 290px; padding: clamp(24px, 5vw, 54px);
+      border: 1px solid #a9c2b6;
+      background:
+        linear-gradient(115deg, rgba(188,232,212,.88), rgba(251,253,249,.93) 56%),
+        var(--panel);
+      animation: arrive .65s ease-out both;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0 0 0 55%; pointer-events: none;
+      opacity: .32;
+      background:
+        linear-gradient(90deg, transparent 49.5%, #7ba99b 50%, transparent 50.5%),
+        linear-gradient(transparent 49.5%, #7ba99b 50%, transparent 50.5%);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(90deg, transparent, #000);
+    }
+    .hero-copy, .hero-score { position: relative; z-index: 1; }
+    .eyebrow { color: var(--teal); font: 700 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 15px 0 13px; max-width: 600px; font-size: clamp(38px, 6vw, 68px); line-height: .98; letter-spacing: -.055em; }
+    h1 em { color: var(--teal); font-style: normal; }
+    .device { margin: 0; color: var(--muted); font: 500 14px var(--mono); }
+    .hero-score { padding-left: 30px; border-left: 1px solid #a9c2b6; }
+    .score-number { display: block; color: var(--teal); font: 600 clamp(54px, 8vw, 92px)/.95 var(--mono); letter-spacing: -.09em; }
+    .score-label { display: block; margin-top: 13px; font-size: 15px; font-weight: 700; }
+    .score-detail { margin: 6px 0 0; color: var(--muted); font: 12px var(--mono); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 40px; }
+    .stat { min-height: 105px; padding: 17px 19px; border: 1px solid var(--line); background: var(--panel); }
+    .stat-label { color: var(--muted); font: 600 10px var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+    .stat-value { display: block; margin-top: 14px; font: 600 24px var(--mono); letter-spacing: -.05em; }
+    .section-head { display: flex; justify-content: space-between; gap: 18px; align-items: end; margin: 0 0 14px; }
+    h2 { margin: 0; font-size: 24px; letter-spacing: -.035em; }
+    .section-note { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; }
+    label { display: grid; gap: 5px; color: var(--muted); font: 600 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+    select {
+      min-width: 160px; min-height: 39px; padding: 0 34px 0 11px;
+      border: 1px solid #9fb6ab; border-radius: 0; color: var(--ink);
+      background: var(--panel); font: 12px var(--mono);
+    }
+    select:focus-visible, a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    .chart-panel { padding: 23px clamp(16px, 3vw, 30px); border: 1px solid var(--line); background: var(--panel); }
+    .chart-title { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 19px; color: var(--muted); font: 11px var(--mono); }
+    .bars { display: grid; gap: 15px; }
+    .bar-row { display: grid; grid-template-columns: minmax(100px, 155px) 1fr minmax(84px, 120px); gap: 14px; align-items: center; animation: rise .45s ease-out both; }
+    .bar-name { overflow: hidden; font: 600 12px var(--mono); text-overflow: ellipsis; white-space: nowrap; }
+    .track { height: 13px; overflow: hidden; background: #e8efea; }
+    .fill { width: 0; height: 100%; transform-origin: left; transition: width .85s cubic-bezier(.2,.75,.25,1); }
+    .bar-value { color: var(--muted); text-align: right; font: 11px var(--mono); white-space: nowrap; }
+    .k-naive { background: var(--gray); }
+    .k-coalesced { background: var(--blue); }
+    .k-shared { background: var(--teal); }
+    .k-register { background: var(--orange); }
+    .k-vectorized { background: var(--purple); }
+    .empty { padding: 28px 0; color: var(--muted); font: 13px var(--mono); }
+    .table-wrap { overflow-x: auto; margin-top: 22px; border: 1px solid var(--line); background: var(--panel); }
+    table { width: 100%; border-collapse: collapse; min-width: 650px; }
+    th, td { padding: 12px 15px; border-bottom: 1px solid #e0e8e2; text-align: right; font: 11px var(--mono); }
+    th { color: var(--muted); background: #f2f7f2; font-size: 10px; letter-spacing: .07em; text-transform: uppercase; }
+    th:first-child, td:first-child { text-align: left; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .fastest { color: var(--teal); font-weight: 700; }
+    .hardware { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; padding: 15px 0; border-top: 1px solid var(--line); color: var(--muted); font: 11px var(--mono); }
+    .hardware b { color: var(--ink); font-weight: 600; }
+    footer { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-top: 38px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font: 11px var(--mono); }
+    footer a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 24px, 1120px); }
+      .topline { min-height: 56px; font-size: 9px; }
+      .hero { grid-template-columns: 1fr; gap: 24px; }
+      .hero-score { padding: 18px 0 0; border-left: 0; border-top: 1px solid #a9c2b6; }
+      .stats { grid-template-columns: 1fr; gap: 8px; margin-bottom: 32px; }
+      .stat { min-height: 82px; }
+      .stat-value { margin-top: 8px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .controls { width: 100%; }
+      label { flex: 1; }
+      select { width: 100%; min-width: 0; }
+      .bar-row { grid-template-columns: 94px 1fr 78px; gap: 8px; }
+      .bar-name, .bar-value { font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topline">
+      <div class="brand"><span class="brand-mark">G</span><span>CUDA / GEMM field report</span></div>
+      <span class="live"><span class="dot" aria-hidden="true"></span>Measured · GPU only</span>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <div class="eyebrow">Local run / cuBLAS verified</div>
+          <h1 id="page-title">Your GPU,<br><em>under load.</em></h1>
+          <p class="device" id="gpu-name"></p>
+        </div>
+        <div class="hero-score">
+          <span class="score-number" id="hero-score">—</span>
+          <span class="score-label">best speedup over naive</span>
+          <p class="score-detail" id="hero-detail"></p>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Run summary">
+        <article class="stat"><span class="stat-label">Peak measured FP32</span><strong class="stat-value" id="peak-tflops">—</strong></article>
+        <article class="stat"><span class="stat-label">Shapes checked</span><strong class="stat-value" id="shape-count">—</strong></article>
+        <article class="stat"><span class="stat-label">Correct results</span><strong class="stat-value" id="pass-count">—</strong></article>
+      </section>
+
+      <section aria-labelledby="compare-title">
+        <div class="section-head">
+          <div>
+            <h2 id="compare-title">Compare the approaches</h2>
+            <p class="section-note">Every bar is from this run. Choose a matrix and a score.</p>
+          </div>
+          <div class="controls">
+            <label>Matrix size<select id="shape-select" aria-label="Matrix size"></select></label>
+            <label>Show<select id="metric-select" aria-label="Score type">
+              <option value="speedup_vs_naive">Speedup vs naive</option>
+              <option value="median_us">Kernel time</option>
+              <option value="tflops">Effective TFLOP/s</option>
+            </select></label>
+          </div>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-title"><span id="chart-caption"></span><span id="chart-direction"></span></div>
+          <div class="bars" id="bars" aria-live="polite"></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Approach</th><th>Median time</th><th>TFLOP/s</th><th>vs naive</th><th>Max error</th></tr></thead>
+              <tbody id="results-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <div class="hardware" id="hardware" aria-label="GPU and CUDA details"></div>
+      <footer>
+        <span>Scores are measured, not estimated. Kernel math runs on the NVIDIA GPU.</span>
+        <span><a href="__CSV_NAME__">Download this run's CSV</a></span>
+      </footer>
+    </main>
+  </div>
+  <script>
+    const rows = __DATA_JSON__;
+    const colors = ["naive", "coalesced", "shared", "register", "vectorized"];
+    const shapeKey = row => `${row.shape_m}x${row.shape_n}x${row.shape_k}`;
+    const shapes = [...new Set(rows.map(shapeKey))].sort((a, b) =>
+      a.split("x").map(Number).reduce((x, n) => x * n, 1) -
+      b.split("x").map(Number).reduce((x, n) => x * n, 1));
+    const fmt = (value, digits = 2) => Number.isFinite(value) ? value.toFixed(digits) : "n/a";
+    const fmtError = value => Number.isFinite(value) ? value.toExponential(2) : "n/a";
+    const version = value => value
+      ? `${Math.floor(value / 1000)}.${Math.floor((value % 1000) / 10)}`
+      : "n/a";
+    const esc = value => String(value ?? "").replace(/[&<>"']/g, char =>
+      ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    const device = rows[0] || {};
+    const best = rows.filter(row => Number.isFinite(row.speedup_vs_naive))
+      .reduce((winner, row) => !winner || row.speedup_vs_naive > winner.speedup_vs_naive ? row : winner, null);
+    const peak = Math.max(...rows.map(row => row.tflops || 0));
+    document.getElementById("gpu-name").textContent = device.gpu || "NVIDIA GPU";
+    document.getElementById("hero-score").textContent = best ? `${fmt(best.speedup_vs_naive)}×` : "n/a";
+    document.getElementById("hero-detail").textContent = best
+      ? `${best.kernel} · ${shapeKey(best)}`
+      : "Include the naive kernel to calculate a speedup.";
+    document.getElementById("peak-tflops").textContent = `${fmt(peak, 3)} TFLOP/s`;
+    document.getElementById("shape-count").textContent = String(shapes.length);
+    document.getElementById("pass-count").textContent = `${rows.filter(row => row.correct === "1" || row.correct === "true").length} / ${rows.length}`;
+    document.getElementById("hardware").innerHTML = [
+      ["Compute capability", device.compute_capability],
+      ["SMs", device.sm_count],
+      ["CUDA runtime", version(device.cuda_runtime_version)],
+      ["Driver API", version(device.driver_api_version)]
+    ].map(([label, value]) => `<span>${esc(label)}: <b>${esc(value || "n/a")}</b></span>`).join("");
+
+    const shapeSelect = document.getElementById("shape-select");
+    const metricSelect = document.getElementById("metric-select");
+    shapes.forEach(shape => {
+      const option = document.createElement("option");
+      option.value = shape;
+      option.textContent = shape.replaceAll("x", " × ");
+      shapeSelect.append(option);
+    });
+    if (shapes.length) shapeSelect.value = shapes[shapes.length - 1];
+
+    function render() {
+      const shape = shapeSelect.value;
+      const metric = metricSelect.value;
+      const current = rows.filter(row => shapeKey(row) === shape)
+        .sort((a, b) => (b.speedup_vs_naive || 0) - (a.speedup_vs_naive || 0));
+      const isLatency = metric === "median_us";
+      const values = current.map(row => row[metric]).filter(value => Number.isFinite(value) && value > 0);
+      const max = Math.max(...values, 1);
+      const min = Math.min(...values);
+      const labels = {
+        speedup_vs_naive: ["Speedup against naive", "Longer bar = faster"],
+        median_us: ["Median kernel time", "Shorter time = faster"],
+        tflops: ["Effective FP32 throughput", "Longer bar = faster"]
+      };
+      document.getElementById("chart-caption").textContent = `${shape.replaceAll("x", " × ")}  /  ${labels[metric][0]}`;
+      document.getElementById("chart-direction").textContent = labels[metric][1];
+      const bars = document.getElementById("bars");
+      bars.replaceChildren();
+      if (!current.length) {
+        bars.innerHTML = '<p class="empty">No measurements were saved for this size. The GPU did not have enough free memory.</p>';
+      }
+      current.forEach((row, index) => {
+        const value = row[metric];
+        const ratio = Number.isFinite(value) && value > 0
+          ? (isLatency ? min / value : value / max) * 100 : 0;
+        const line = document.createElement("div");
+        line.className = "bar-row";
+        line.style.animationDelay = `${Math.min(index * 45, 240)}ms`;
+        line.innerHTML = `<span class="bar-name">${esc(row.kernel)}</span>
+          <span class="track"><span class="fill k-${colors.includes(row.kernel) ? row.kernel : "naive"}"></span></span>
+          <span class="bar-value">${metric === "median_us" ? `${fmt(value, 1)} µs` : metric === "tflops" ? `${fmt(value, 3)} TFLOP/s` : `${fmt(value)}×`}</span>`;
+        bars.append(line);
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const fill = line.querySelector(".fill");
+          if (fill) fill.style.width = `${Math.max(0, Math.min(ratio, 100))}%`;
+        }));
+      });
+      const body = document.getElementById("results-body");
+      body.replaceChildren();
+      const fastest = current.reduce((winner, row) =>
+        !winner || row.median_us < winner.median_us ? row : winner, null);
+      current.forEach(row => {
+        const tr = document.createElement("tr");
+        const isFastest = fastest && row.kernel === fastest.kernel;
+        tr.innerHTML = `<td class="${isFastest ? "fastest" : ""}">${esc(row.kernel)}${isFastest ? " · fastest" : ""}</td>
+          <td>${fmt(row.median_us, 3)} µs</td>
+          <td>${fmt(row.tflops, 4)}</td>
+          <td>${Number.isFinite(row.speedup_vs_naive) ? `${fmt(row.speedup_vs_naive)}×` : "n/a"}</td>
+          <td>${fmtError(row.max_abs_error)}</td>`;
+        body.append(tr);
+      });
+    }
+    shapeSelect.addEventListener("change", render);
+    metricSelect.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>

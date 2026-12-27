@@ -4,10 +4,17 @@
 
 `benchmarks/run_benchmarks.sh` detects the GPU with `nvidia-smi`, verifies the
 CUDA compiler and cuBLAS library, compiles the standalone harness, then runs it.
-The compile uses `-O3 -std=c++17 -arch=native -lineinfo` and `-lcublas`; compile
-time is outside kernel measurements. The harness records CUDA runtime and
-driver API versions, compute capability, SM count, device name, and device
-memory information in each CSV row.
+The compile uses `-O3 -std=c++17 -arch=sm_<detected capability> -lineinfo` and
+`-lcublas`; compile time is outside kernel measurements. The harness records
+CUDA runtime and driver API versions, compute capability, SM count, device
+name, and device memory information in each CSV row.
+
+For a new machine, `./run-gpu-benchmark.sh` checks driver visibility and
+toolkit/build dependencies first. On Ubuntu/Debian, it can offer to install
+missing build tools or the CUDA Toolkit from already configured apt sources.
+It does not install GPU drivers or add a CUDA apt source automatically. Each
+run gets a separate, GPU-named result folder and an offline HTML dashboard;
+the dashboard is generated only from that run's cuBLAS-validated CSV data.
 
 ## Workload and correctness
 

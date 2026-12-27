@@ -3,6 +3,7 @@
 import argparse
 import csv
 import html
+import json
 import math
 from pathlib import Path
 
@@ -210,6 +211,30 @@ def update_readme(rows, readme):
     )
 
 
+def write_dashboard(rows, dashboard_path, source_csv):
+    dashboard_path.parent.mkdir(parents=True, exist_ok=True)
+    template_path = Path(__file__).with_name("dashboard_template.html")
+    template = template_path.read_text(encoding="utf-8")
+    dashboard_rows = []
+    numeric_fields = (
+        "shape_m", "shape_n", "shape_k", "median_us", "mean_us", "min_us",
+        "stddev_us", "gflops", "tflops", "speedup_vs_naive",
+        "max_abs_error", "rms_error", "max_rel_error",
+    )
+    for row in rows:
+        item = dict(row)
+        for field in numeric_fields:
+            try:
+                item[field] = float(row[field]) if row[field] else None
+            except (KeyError, ValueError):
+                item[field] = None
+        dashboard_rows.append(item)
+    payload = json.dumps(dashboard_rows, separators=(",", ":")).replace("</", "<\\/")
+    template = template.replace("__DATA_JSON__", payload)
+    template = template.replace("__CSV_NAME__", html.escape(source_csv.name, quote=True))
+    dashboard_path.write_text(template, encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("csv", type=Path, help="benchmark result CSV")
@@ -218,6 +243,7 @@ def main():
         help="directory for generated charts and summary",
     )
     parser.add_argument("--readme", type=Path, help="update measured table in this README")
+    parser.add_argument("--html", type=Path, help="write an offline interactive score dashboard")
     args = parser.parse_args()
     rows = read_rows(args.csv)
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -230,6 +256,8 @@ def main():
     write_summary(rows, args.output_dir, args.csv)
     if args.readme:
         update_readme(rows, args.readme)
+    if args.html:
+        write_dashboard(rows, args.html, args.csv)
 
 
 if __name__ == "__main__":
